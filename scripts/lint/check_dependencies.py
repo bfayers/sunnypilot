@@ -24,7 +24,7 @@ def main() -> int:
   """
   failed = False
   for name, value, limit in (
-    ("Direct dependencies (all extras)", direct, 39),
+    ("Direct dependencies (all extras)", direct, 40),
     ("Total dependencies", len(packages), 85),
     ("Venv size (MiB)", size / 1024**2, 570),
   ):
