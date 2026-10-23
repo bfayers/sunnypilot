@@ -61,9 +61,10 @@ def wait_for_chestnut(timeout: float = 10.) -> None:
     time.sleep(0.1)
 
 def chestnut_compiled() -> bool:
+  from openpilot.sunnypilot.models.big_model_source import is_lfs_pointer
   path = modeld_pkl_path(chestnut=True)
   # the big model is only built for releases, in a dev checkout it's a git LFS pointer
-  return path.is_file() and path.stat().st_size > 1024 and all(
+  return path.is_file() and not is_lfs_pointer(path) and path.stat().st_size > 1024 and all(
     (MODELS_DIR / f'big_driving_warp_{size}_tinygrad.pkl').is_file() for size in ('1344x760', '1928x1208'))
 
 
